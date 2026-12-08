@@ -1,0 +1,790 @@
+:root {
+    --bg-deep: #090b14;
+    --bg-mid: #101528;
+    --card-bg: rgba(17, 23, 44, 0.82);
+    --card-border: rgba(139, 156, 255, 0.2);
+    --text-main: #f3f5ff;
+    --text-soft: #b3bdd9;
+    --violet: #8b5cf6;
+    --indigo: #5b6cff;
+    --cobalt: #3b82f6;
+    --petal-1: #6d7cf7;
+    --petal-2: #8a6df5;
+    --petal-3: #4f6ef2;
+    --petal-4: #a278f7;
+    --petal-5: #7898ff;
+    --leaf-light: #3f7d44;
+    --leaf-dark: #1f4726;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    min-height: 100dvh;
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(109, 92, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.18), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #0c0e1d 100%);
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+.nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.01em;
+}
+
+/* =====================================================
+   PURE CODED HYDRANGEA BLOOMS (EVERY PETAL IN CODE)
+   ===================================================== */
+.hydrangea-corner {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    pointer-events: none;
+    z-index: 1;
+    transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+.top-left {
+    top: -18px;
+    left: -18px;
+}
+
+.top-right {
+    top: -18px;
+    right: -18px;
+    transform: scaleX(-1);
+}
+
+.bottom-left {
+    bottom: -18px;
+    left: -18px;
+    transform: scaleY(-1);
+}
+
+.bottom-right {
+    bottom: -18px;
+    right: -18px;
+    transform: rotate(180deg);
+}
+
+.hydrangea-cluster {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.leaf {
+    position: absolute;
+    width: 92px;
+    height: 58px;
+    background: linear-gradient(135deg, var(--leaf-light), var(--leaf-dark));
+    border-radius: 6% 86% 16% 86%;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 4px rgba(187, 247, 208, 0.28);
+}
+
+.leaf::after {
+    content: '';
+    position: absolute;
+    top: 52%;
+    left: 8%;
+    width: 82%;
+    height: 1.5px;
+    background: rgba(210, 255, 222, 0.32);
+    transform: rotate(-18deg);
+}
+
+.leaf-a {
+    top: 126px;
+    left: 16px;
+    transform: rotate(34deg);
+}
+
+.leaf-b {
+    top: 24px;
+    left: 132px;
+    transform: rotate(-32deg);
+}
+
+.floret {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    animation: floatPetal 6.5s ease-in-out infinite alternate;
+}
+
+.petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 68% 68% 48% 48% / 82% 82% 34% 34%;
+    box-shadow:
+        0 3px 8px rgba(7, 10, 25, 0.55),
+        inset 0 1px 3px rgba(255, 255, 255, 0.45);
+}
+
+.shade-1 .petal {
+    background: radial-gradient(circle at 30% 28%, #b3beff, var(--petal-1));
+}
+
+.shade-2 .petal {
+    background: radial-gradient(circle at 30% 28%, #c7b5ff, var(--petal-2));
+}
+
+.shade-3 .petal {
+    background: radial-gradient(circle at 30% 28%, #9cb5ff, var(--petal-3));
+}
+
+.shade-4 .petal {
+    background: radial-gradient(circle at 30% 28%, #d7baff, var(--petal-4));
+}
+
+.shade-5 .petal {
+    background: radial-gradient(circle at 30% 28%, #bdd0ff, var(--petal-5));
+}
+
+.p-top {
+    top: 0;
+    left: 12px;
+}
+
+.p-right {
+    top: 12px;
+    right: 0;
+    transform: rotate(90deg);
+}
+
+.p-bottom {
+    bottom: 0;
+    left: 12px;
+    transform: rotate(180deg);
+}
+
+.p-left {
+    top: 12px;
+    left: 0;
+    transform: rotate(270deg);
+}
+
+.stamen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: #fff3c4;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px rgba(255, 243, 196, 0.8);
+    z-index: 2;
+}
+
+@keyframes floatPetal {
+    from {
+        margin-top: 0;
+    }
+
+    to {
+        margin-top: 4px;
+    }
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 5%;
+    background: rgba(11, 15, 30, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: #fff;
+    border-color: rgba(139, 156, 255, 0.35);
+    background: rgba(139, 92, 246, 0.14);
+}
+
+.nav-link.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--violet), var(--cobalt));
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+/* =====================================================
+   PAGE CONTAINER & BUTTONS
+   ===================================================== */
+.page-wrap {
+    position: relative;
+    z-index: 5;
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+}
+
+main.page-wrap.page-wrap-wide {
+    max-width: 1120px;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.hero-card {
+    padding: 3.2rem 2rem;
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #a5b4fc;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 3.7rem);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+}
+
+.page-header h1 {
+    font-size: clamp(2.15rem, 4.5vw, 3.2rem);
+    margin-bottom: 0.45rem;
+}
+
+.subtitle,
+.page-header p {
+    color: var(--text-soft);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 2rem 0 2.4rem;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(139, 156, 255, 0.22);
+    border-radius: 18px;
+    padding: 1rem 1.8rem;
+    min-width: 120px;
+}
+
+.stat-num {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #c4b5fd;
+}
+
+.stat-lbl {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+}
+
+/* Connected Page Buttons */
+.page-nav-buttons {
+    margin-top: 2.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    padding: 0.8rem 1.45rem;
+    min-height: 44px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--violet), var(--cobalt));
+    color: #fff;
+    border: none;
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    border: 1px solid rgba(139, 156, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(139, 92, 246, 0.18);
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   PHOTOS PAGE (6 PHOTO SLOTS)
+   ===================================================== */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.photo-card {
+    background: rgba(20, 27, 52, 0.88);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+.photo-slot {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px dashed rgba(165, 180, 252, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c7d2fe;
+    font-size: 0.88rem;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 820px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+/* =====================================================
+   VIDEOS PAGE (2 BIG TILES SIDE BY SIDE)
+   ===================================================== */
+.video-tiles-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.video-tiles-row .big-video-tile {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    background: rgba(20, 27, 52, 0.88);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.video-tiles-row .big-video-tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    background: rgba(9, 11, 20, 0.9);
+}
+
+@media (max-width: 720px) {
+    .video-tiles-row {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+}
+
+/* =====================================================
+   LETTER PAGE
+   ===================================================== */
+.letter-box {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2.8rem 2.2rem;
+}
+
+.letter-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #a5b4fc;
+    margin-bottom: 0.4rem;
+}
+
+.letter-box h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.4rem;
+}
+
+.letter-box p {
+    color: #dbe2ff;
+    line-height: 1.85;
+    margin-bottom: 1.15rem;
+}
+
+.signature {
+    margin-top: 1.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    color: #fff;
+}
+
+/* =====================================================
+   CHAPTERS, PROMISES & FUTURE LISTS
+   ===================================================== */
+.stack-list {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.list-card {
+    padding: 1.45rem 1.6rem;
+    border-left: 4px solid #8b5cf6;
+}
+
+.list-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a5b4fc;
+}
+
+.list-card h3 {
+    font-size: 1.55rem;
+    margin: 0.25rem 0 0.4rem;
+}
+
+.list-card p {
+    color: var(--text-soft);
+    line-height: 1.65;
+}
+
+/* =====================================================
+   OPEN WHEN CARDS (6 TILES)
+   ===================================================== */
+.envelopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 1.35rem;
+}
+
+.envelope-card {
+    padding: 1.6rem;
+    min-height: 195px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.envelope-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 139, 250, 0.55);
+}
+
+.envelope-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.65rem;
+}
+
+.envelope-note {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   CLICK-TO-ENLARGE TILE WITH BLURRED BACKGROUND
+   ===================================================== */
+.photo-card,
+.big-video-tile {
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.photo-card:hover,
+.big-video-tile:hover {
+    transform: translateY(-4px) scale(1.015);
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: 0 22px 48px rgba(109, 92, 246, 0.28);
+}
+
+body.modal-blurred .navbar,
+body.modal-blurred .page-wrap,
+body.modal-blurred .hydrangea-corner {
+    filter: blur(10px) brightness(0.58);
+    transition: filter 0.28s ease;
+}
+
+.tile-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(7, 9, 18, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.tile-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tile-modal-box {
+    position: relative;
+    width: min(90vw, 680px);
+    max-height: 82dvh;
+    background: rgba(17, 23, 44, 0.95);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+    transform: scale(0.9);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tile-backdrop.open .tile-modal-box {
+    transform: scale(1);
+}
+
+.tile-modal-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.tile-modal-content img,
+.tile-modal-content video {
+    width: 100%;
+    max-height: 74dvh;
+    object-fit: contain;
+    border-radius: 14px;
+    display: block;
+    background: #070912;
+}
+
+.tile-close-btn {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(165, 180, 252, 0.45);
+    background: linear-gradient(135deg, var(--violet), var(--cobalt));
+    color: #fff;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+/* =====================================================
+   MOBILE PHONE POLISH (<= 680px)
+   ===================================================== */
+@media (max-width: 680px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.55rem;
+        padding: 0.7rem 4%;
+    }
+
+    .nav-brand {
+        font-size: 1.35rem;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        gap: 0.35rem;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-link {
+        font-size: 0.78rem;
+        padding: 0.4rem 0.72rem;
+    }
+
+    .hydrangea-corner {
+        width: 112px;
+        height: 112px;
+        opacity: 0.72;
+    }
+
+    .leaf {
+        width: 48px;
+        height: 30px;
+    }
+
+    .leaf-a {
+        top: 66px;
+        left: 8px;
+    }
+
+    .leaf-b {
+        top: 12px;
+        left: 68px;
+    }
+
+    .page-wrap {
+        padding: 1.8rem 1rem 4.2rem;
+    }
+
+    .hero-card,
+    .letter-box {
+        padding: 2rem 1.2rem;
+        border-radius: 20px;
+    }
+
+    .stats-grid {
+        gap: 0.75rem;
+        margin: 1.5rem 0 1.8rem;
+    }
+
+    .stat-box {
+        padding: 0.8rem 1.2rem;
+        min-width: 92px;
+    }
+
+    .page-nav-buttons {
+        margin-top: 1.8rem;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .tile-modal-box {
+        width: 94vw;
+        padding: 10px;
+        border-radius: 18px;
+    }
+
+    .tile-close-btn {
+        top: -10px;
+        right: -6px;
+        width: 34px;
+        height: 34px;
+    }
+}

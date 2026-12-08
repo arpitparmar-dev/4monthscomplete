@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4 Months With You • Our Videos</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <audio id="bg-music" autoplay loop>
+        <source src="wada-karo.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="hydrangea-corner top-left" aria-hidden="true">
+        <div class="leaf leaf-a"></div>
+        <div class="leaf leaf-b"></div>
+        <div class="hydrangea-cluster" id="hydrangea-tl"></div>
+    </div>
+    <div class="hydrangea-corner top-right" aria-hidden="true">
+        <div class="leaf leaf-a"></div>
+        <div class="leaf leaf-b"></div>
+        <div class="hydrangea-cluster" id="hydrangea-tr"></div>
+    </div>
+    <div class="hydrangea-corner bottom-left" aria-hidden="true">
+        <div class="leaf leaf-a"></div>
+        <div class="leaf leaf-b"></div>
+        <div class="hydrangea-cluster" id="hydrangea-bl"></div>
+    </div>
+    <div class="hydrangea-corner bottom-right" aria-hidden="true">
+        <div class="leaf leaf-a"></div>
+        <div class="leaf leaf-b"></div>
+        <div class="hydrangea-cluster" id="hydrangea-br"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="home.html" class="nav-brand">4 Months • Us</a>
+        <div class="nav-links" id="nav-links"></div>
+    </nav>
+
+    <main class="page-wrap page-wrap-wide">
+        <div class="page-header">
+            <p class="eyebrow">Page 3 • Video Clips</p>
+            <h1>Two Moments on Video</h1>
+            <p>Place <code>video1.mp4</code> and <code>video2.mp4</code> in your project folder.</p>
+        </div>
+
+        <div class="video-tiles-row">
+            <div class="big-video-tile">
+                <video controls playsinline preload="metadata">
+                    <source src="video1.mp4" type="video/mp4" />
+                </video>
+            </div>
+
+            <div class="big-video-tile">
+                <video controls playsinline preload="metadata">
+                    <source src="video2.mp4" type="audio/mp4" />
+                </video>
+            </div>
+        </div>
+
+        <div class="page-nav-buttons">
+            <a href="photos.html" class="btn btn-secondary">← Back to Photos</a>
+            <a href="letter.html" class="btn btn-primary">Next: Love Letter →</a>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
