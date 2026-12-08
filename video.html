@@ -12,7 +12,7 @@
 </head>
 
 <body>
-    <audio id="bg-music" autoplay loop>
+    <audio id="bg-music" autoplay loop preload="auto">
         <source src="wada-karo.mp3" type="audio/mpeg" />
     </audio>
 
@@ -46,19 +46,19 @@
         <div class="page-header">
             <p class="eyebrow">Page 3 • Video Clips</p>
             <h1>Two Moments on Video</h1>
-            <p>Place <code>video1.mp4</code> and <code>video2.mp4</code> in your project folder.</p>
+            <p>Tap a tile to view larger or press play.</p>
         </div>
 
         <div class="video-tiles-row">
             <div class="big-video-tile">
-                <video controls playsinline preload="metadata">
+                <video controls playsinline preload="none">
                     <source src="video1.mp4" type="video/mp4" />
                 </video>
             </div>
 
             <div class="big-video-tile">
-                <video controls playsinline preload="metadata">
-                    <source src="video2.mp4" type="audio/mp4" />
+                <video controls playsinline preload="none">
+                    <source src="video2.mp4" type="video/mp4" />
                 </video>
             </div>
         </div>

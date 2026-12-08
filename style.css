@@ -376,6 +376,7 @@ h1 {
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
+    touch-action: manipulation;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -399,6 +400,11 @@ h1 {
 .btn-secondary:hover {
     background: rgba(139, 92, 246, 0.18);
     transform: translateY(-2px);
+}
+
+.btn:active,
+.nav-link:active {
+    transform: scale(0.97);
 }
 
 /* =====================================================
@@ -568,6 +574,7 @@ h1 {
     flex-direction: column;
     justify-content: center;
     cursor: pointer;
+    touch-action: manipulation;
     transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
@@ -596,6 +603,7 @@ h1 {
 .photo-card,
 .big-video-tile {
     cursor: zoom-in;
+    touch-action: manipulation;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -609,8 +617,7 @@ h1 {
 body.modal-blurred .navbar,
 body.modal-blurred .page-wrap,
 body.modal-blurred .hydrangea-corner {
-    filter: blur(10px) brightness(0.58);
-    transition: filter 0.28s ease;
+    filter: none;
 }
 
 .tile-backdrop {
@@ -621,9 +628,10 @@ body.modal-blurred .hydrangea-corner {
     align-items: center;
     justify-content: center;
     padding: 1.25rem;
-    background: rgba(7, 9, 18, 0.68);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(7, 9, 18, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    will-change: opacity;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -644,6 +652,7 @@ body.modal-blurred .hydrangea-corner {
     padding: 14px;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
     transform: scale(0.9);
+    will-change: transform;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

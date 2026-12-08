@@ -106,23 +106,29 @@ if (localAudio) {
     let activeModalVideo = null;
 
     function closeModal() {
-        if (activeModalVideo && activeSourceVideo) {
-            activeSourceVideo.currentTime = activeModalVideo.currentTime;
+        if (activeModalVideo) {
+            if (activeSourceVideo) {
+                activeSourceVideo.currentTime = activeModalVideo.currentTime;
+            }
             activeModalVideo.pause();
+            activeModalVideo.removeAttribute('src');
+            activeModalVideo.load();
         }
         backdrop.classList.remove('open');
         document.body.classList.remove('modal-blurred');
-        setTimeout(() => {
-            if (!backdrop.classList.contains('open')) {
-                modalContent.innerHTML = '';
-                activeSourceVideo = null;
-                activeModalVideo = null;
-            }
-        }, 250);
+        modalContent.innerHTML = '';
+        activeSourceVideo = null;
+        activeModalVideo = null;
     }
 
     tiles.forEach((tile) => {
         tile.addEventListener('click', (e) => {
+            if (e.target.closest('video') && e.target.tagName === 'VIDEO') {
+                const rect = e.target.getBoundingClientRect();
+                const clickedBottomControls = e.clientY > rect.bottom - 48;
+                if (clickedBottomControls) return;
+            }
+
             const img = tile.querySelector('img');
             const vid = tile.querySelector('video');
 
@@ -144,16 +150,16 @@ if (localAudio) {
                 const bigVid = document.createElement('video');
                 bigVid.controls = true;
                 bigVid.playsInline = true;
-                bigVid.loop = vid.loop;
+                bigVid.preload = 'auto';
                 const srcEl = vid.querySelector('source');
-                bigVid.src = srcEl ? srcEl.src : vid.currentSrc;
+                bigVid.src = srcEl ? srcEl.getAttribute('src') : vid.currentSrc;
                 modalContent.appendChild(bigVid);
 
                 activeSourceVideo = vid;
                 activeModalVideo = bigVid;
 
                 bigVid.addEventListener('loadedmetadata', () => {
-                    bigVid.currentTime = currentPos;
+                    if (currentPos > 0) bigVid.currentTime = currentPos;
                     if (wasPlaying) bigVid.play().catch(() => { });
                 }, { once: true });
 
